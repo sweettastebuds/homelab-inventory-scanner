@@ -79,6 +79,49 @@ python homelab-inventory-scanner.py --test-connection
 
 See [USAGE_EXAMPLES.md](USAGE_EXAMPLES.md) for comprehensive examples.
 
+## Code Structure
+
+The project is organized as a Python package for maintainability and extensibility:
+
+```
+homelab-inventory-scanner/
+├── homelab_scanner/          # Main package
+│   ├── __init__.py          # Package initialization
+│   ├── scanner.py           # Main Scanner class
+│   ├── collectors.py        # Information collectors (OS, Hardware, Docker, Proxmox, etc.)
+│   ├── exporters.py         # Output formatters (JSON, CSV, Markdown, HTML)
+│   └── utils.py             # SSH runner and utility functions
+├── homelab-inventory-scanner.py  # CLI entry point
+├── requirements.txt         # Python dependencies
+├── servers.yaml             # Server configuration (not in repo)
+├── LICENSE.md              # GPL-3.0 License
+└── README.md               # This file
+```
+
+### Module Overview
+
+- **scanner.py** - Orchestrates the scanning process, manages configuration
+- **collectors.py** - Modular collectors for different system components:
+  - `OSCollector` - Operating system information
+  - `HardwareCollector` - CPU, RAM, disk, uptime
+  - `NetworkCollector` - Network interfaces and routing
+  - `StorageCollector` - All mounted filesystems
+  - `DockerCollector` - Docker containers and compose files
+  - `ProxmoxCollector` - VMs and LXC containers
+  - `CustomCommandCollector` - User-defined commands
+- **exporters.py** - Clean separation of output formats:
+  - `JSONExporter` - Structured data export
+  - `CSVExporter` - Spreadsheet-friendly format
+  - `MarkdownExporter` - Human-readable documentation
+  - `HTMLExporter` - Styled web dashboard
+- **utils.py** - SSH communication with retry logic and comparison utilities
+
+This modular design makes it easy to:
+- Add new collectors for different platforms (ESXi, TrueNAS, etc.)
+- Add new export formats (PDF, Excel, etc.)
+- Extend functionality without modifying core logic
+- Write unit tests for individual components
+
 ## Configuration
 
 ### Server Configuration Options
